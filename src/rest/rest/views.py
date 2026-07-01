@@ -2,6 +2,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 import os
+from bson import ObjectId
+from bson.errors import InvalidId
 from pymongo import MongoClient
 
 mongo_uri = 'mongodb://' + os.environ["MONGO_HOST"] + ':' + os.environ["MONGO_PORT"]
@@ -42,3 +44,25 @@ class TodoListView(APIView):
             serialize_todo(created_todo),
             status=status.HTTP_201_CREATED,
         )
+
+
+class TodoDetailView(APIView):
+
+    def delete(self, request, todo_id):
+        try:
+            object_id = ObjectId(todo_id)
+        except InvalidId:
+            return Response(
+                {'error': 'Invalid todo id.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        result = db[TODOS_COLLECTION].delete_one({'_id': object_id})
+
+        if result.deleted_count == 0:
+            return Response(
+                {'error': 'Todo not found.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        return Response(status=status.HTTP_204_NO_CONTENT)

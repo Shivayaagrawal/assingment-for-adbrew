@@ -1,38 +1,225 @@
 .App {
-  text-align: center;
+  position: relative;
+  min-height: 100vh;
+  color: #f4f0ff;
+  overflow: hidden;
 }
 
-.App-logo {
-  height: 40vmin;
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(18, 15, 23, 0.82), rgba(10, 8, 16, 0.65));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.app-header__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.app-brand-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #9b8cff 0%, #5ee7d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.todo-form {
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.todo-form__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 255, 0.6);
+}
+
+.todo-form__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.todo-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f0ff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.todo-form__input::placeholder {
+  color: rgba(244, 240, 255, 0.35);
+}
+
+.todo-form__input:focus {
+  border-color: rgba(232, 224, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.glass-svg-filter {
+  display: none;
+}
+
+.glass-button {
+  --bg-color: rgba(255, 255, 255, 0.12);
+  --highlight: rgba(255, 255, 255, 0.35);
+  --text: #f4f0ff;
+
+  position: relative;
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  background: transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  outline: none;
+  white-space: nowrap;
+}
+
+.glass-button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.glass-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.glass-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.glass-filter,
+.glass-overlay,
+.glass-specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass-filter {
+  z-index: 1;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  filter: url(#glass-distortion) saturate(120%) brightness(1.15);
+}
+
+.glass-overlay {
+  z-index: 2;
+  background: var(--bg-color);
+}
+
+.glass-specular {
+  z-index: 3;
+  box-shadow: inset 1px 1px 1px var(--highlight);
+}
+
+.glass-content {
+  position: relative;
+  z-index: 4;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.app-status {
+  margin: 0;
+  padding: 1rem 2rem 0;
+  color: rgba(244, 240, 255, 0.7);
+}
+
+.app-status--error {
+  color: #ff8f9b;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.app-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  height: 100%;
+  min-height: 50vh;
+  text-align: center;
+  padding: 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.app-empty__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.app-empty__text {
+  margin: 0;
+  max-width: 28rem;
+  color: rgba(244, 240, 255, 0.55);
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    padding: 1.25rem 1rem 1rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  .todo-form__row {
+    flex-direction: column;
+  }
+
+  .glass-button {
+    width: 100%;
+  }
+
+  .app-status {
+    padding-inline: 1rem;
   }
 }
